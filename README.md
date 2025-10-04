@@ -10,9 +10,13 @@ I refactored the PaymentService to improve testability, maintainability, and rea
 - Not easily testable without a real database.
 #### To address these, I applied SOLID principles:
 **S** (Single Responsibility): Validation logic was moved into separate classes (BacsValidator, FasterPaymentsValidator, ChapsValidator) so each class handles only one responsibility.
+
 **O** (Open/Closed): Introduced a PaymentValidatorFactory to replace the switch statement, making it easy to add new payment schemes without modifying PaymentService.
+
 **L** (Liskov Substitution): Validators implement the IPaymentValidator interface, so they can be used interchangeably.
+
 **I** (Interface Segregation): PaymentService depends on the IAccountDataStore interface rather than a concrete database implementation, allowing flexibility and easy mocking in tests.
+
 **D** (Dependency Inversion): PaymentService receives its dependencies (IAccountDataStore and PaymentValidatorFactory) through the constructor, so it relies on abstractions rather than concrete classes.
 #### I also:
 - Centralized data store creation through dependency injection instead of hardcoded configuration.
